@@ -25,6 +25,16 @@ npm run build    # production build in dist/
 
 The build uses relative asset paths, so `dist/` can be served from GitHub Pages or any static host.
 
+## Decks
+
+| Deck | Cards | What it covers |
+| --- | --- | --- |
+| Project story frames | 8 | Reusable openings for any project question |
+| AlgoQuest | 6 | Pitch, hardest part, stack, a key decision, next steps |
+| Valorspire | 6 | Pitch, the deterministic simulator, server-run battles, teamwork |
+| Finding House | 6 | Pitch, AI search, role checks, deployment, next steps |
+| Interview helpers | 7 | Asking to repeat, buying time, clarifying, closing an answer |
+
 ## Adding cards
 
 Decks live in `src/data/decks.ts`. Each card follows the `Card` type in `src/data/types.ts`:
@@ -40,6 +50,7 @@ Decks live in `src/data/decks.ts`. Each card follows the `Card` type in `src/dat
 ```
 
 Keep ids unchanged once a card is in use; renaming an id resets that card's progress.
+`src/data/decks.test.ts` checks that ids are unique and that every highlighted chunk is closed.
 
 ## Project structure
 
