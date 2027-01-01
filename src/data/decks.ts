@@ -186,6 +186,82 @@ export const decks: Deck[] = [
     ],
   },
   {
+    id: 'ielts-speaking',
+    title: 'IELTS speaking phrases',
+    description: 'Natural ways to give opinions, reasons and examples, and to structure a long answer.',
+    icon: 'IE',
+    color: '#ffc46b',
+    cards: [
+      {
+        id: 'ie-opinion',
+        prompt: 'Nêu ý kiến một cách tự nhiên (thay cho "I think")',
+        phrase: '**Personally, I\u2019d say…** studying in the morning works best for me.',
+        tip: 'Đổi qua lại giữa "Personally, I\u2019d say", "In my view", "I\u2019d argue that".',
+      },
+      {
+        id: 'ie-reason',
+        prompt: 'Đưa ra lý do chính',
+        phrase: '**The main reason is that…** it\u2019s quiet and I don\u2019t get distracted.',
+      },
+      {
+        id: 'ie-example',
+        prompt: 'Đưa ví dụ cụ thể từ bản thân',
+        phrase: '**For instance, just last week I…** spent three hours there finishing a project.',
+        tip: 'Ví dụ thật, có thời gian cụ thể, nghe tự nhiên hơn nhiều.',
+      },
+      {
+        id: 'ie-depends',
+        prompt: 'Trả lời câu hỏi khó có hai mặt (Part 3)',
+        phrase: '**It really depends on…** the person. **Some people…**, **whereas others…**',
+        example: 'It really depends on the person. Some people need silence, whereas others like a bit of noise.',
+      },
+      {
+        id: 'ie-contrast',
+        prompt: 'So sánh hai mặt của vấn đề',
+        phrase: '**On the one hand…**, **but on the other hand…**',
+        example: 'On the one hand, working from home saves time, but on the other hand, it can feel lonely.',
+      },
+      {
+        id: 'ie-paraphrase',
+        prompt: 'Nhắc lại câu hỏi bằng từ khác để mở đầu',
+        phrase: '**When it comes to…** free time, I usually try to get outside.',
+        tip: 'Đừng lặp lại nguyên câu hỏi. Giám khảo chấm từ vựng đa dạng.',
+      },
+      {
+        id: 'ie-time',
+        prompt: 'Câu đệm tự nhiên để có thời gian nghĩ',
+        phrase: '**That\u2019s an interesting question. I\u2019ve never really thought about it, but…**',
+        tip: 'Tốt hơn nhiều so với "um" kéo dài.',
+      },
+      {
+        id: 'ie-p2-open',
+        prompt: 'Mở đầu bài nói Part 2',
+        phrase: '**I\u2019d like to talk about…** a small café near my university.',
+      },
+      {
+        id: 'ie-p2-special',
+        prompt: 'Nói điều đặc biệt trong bài Part 2',
+        phrase: '**What made it really special was…** that I could stay there for hours without anyone rushing me.',
+      },
+      {
+        id: 'ie-past-now',
+        prompt: 'So sánh trước đây và bây giờ',
+        phrase: '**I used to…**, **but these days I…**',
+        example: 'I used to play games every evening, but these days I spend that time coding.',
+      },
+      {
+        id: 'ie-speculate',
+        prompt: 'Dự đoán về tương lai (Part 3)',
+        phrase: '**I imagine that in the future…** more people will learn online.',
+      },
+      {
+        id: 'ie-wrap',
+        prompt: 'Kết thúc câu trả lời gọn gàng',
+        phrase: '**So overall, I\u2019d say…** it\u2019s been a really positive experience.',
+      },
+    ],
+  },
+  {
     id: 'interview-helpers',
     title: 'Interview helpers',
     description: 'Phrases that buy time, check the question and close an answer calmly.',
