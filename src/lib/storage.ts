@@ -2,20 +2,32 @@ import type { CardProgress } from './srs'
 
 const KEY = 'phrase-cards:v1'
 
+export type PlanBlock = 'speak' | 'listen' | 'write'
+export type DayPlan = Partial<Record<PlanBlock, boolean>>
+
 export interface SavedState {
   progress: Record<string, CardProgress>
-  /** Local dates (YYYY-MM-DD) on which at least one card was reviewed. */
+  /** Local dates (YYYY-MM-DD) on which the learner practised anything. */
   studyDays: string[]
+  /** Daily study plan ticks, by local date. */
+  plan: Record<string, DayPlan>
+  /** Number of recorded speaking answers, by local date. */
+  answers: Record<string, number>
 }
 
-const empty: SavedState = { progress: {}, studyDays: [] }
+const empty: SavedState = { progress: {}, studyDays: [], plan: {}, answers: {} }
 
 export function load(): SavedState {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return empty
     const parsed = JSON.parse(raw) as Partial<SavedState>
-    return { progress: parsed.progress ?? {}, studyDays: parsed.studyDays ?? [] }
+    return {
+      progress: parsed.progress ?? {},
+      studyDays: parsed.studyDays ?? [],
+      plan: parsed.plan ?? {},
+      answers: parsed.answers ?? {},
+    }
   } catch {
     return empty
   }
@@ -33,6 +45,11 @@ export function localDay(d = new Date()): string {
   const m = String(d.getMonth() + 1).padStart(2, '0')
   const day = String(d.getDate()).padStart(2, '0')
   return `${d.getFullYear()}-${m}-${day}`
+}
+
+/** Adds today to the list of study days if it is not there yet. */
+export function markStudied(days: string[], today = localDay()): string[] {
+  return days.includes(today) ? days : [...days, today]
 }
 
 /** Consecutive study days ending today (or yesterday, so a streak survives until tonight). */

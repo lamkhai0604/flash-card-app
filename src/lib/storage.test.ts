@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { localDay, streak } from './storage'
+import { localDay, markStudied, streak } from './storage'
 
 describe('streak', () => {
   const today = new Date(2027, 0, 10, 15)
@@ -18,5 +18,12 @@ describe('streak', () => {
 
   it('formats local days as YYYY-MM-DD', () => {
     expect(localDay(new Date(2027, 2, 5))).toBe('2027-03-05')
+  })
+})
+
+describe('markStudied', () => {
+  it('adds today once', () => {
+    expect(markStudied([], '2027-01-10')).toEqual(['2027-01-10'])
+    expect(markStudied(['2027-01-10'], '2027-01-10')).toEqual(['2027-01-10'])
   })
 })

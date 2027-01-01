@@ -15,7 +15,7 @@ export function Home({ decks, progress, streak, now, onStudy, onBrowse }: Props)
   const totalCards = decks.reduce((n, d) => n + d.cards.length, 0)
 
   return (
-    <main className="page">
+    <main className="page page-tabbed">
       <header className="hero">
         <div>
           <p className="eyebrow">Phrase Cards</p>
